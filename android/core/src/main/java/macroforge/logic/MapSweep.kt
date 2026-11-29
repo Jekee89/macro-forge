@@ -77,11 +77,11 @@ object MapSweep {
     }
 
     /**
-     * [Ocr.norm] with the letters a small font swaps folded together (l, 1 -> i; 0 -> o), so a
+     * [Ocr.norm] with the letters a small font swaps folded together (l, 1, | and ! -> i; 0 -> o), so a
      * short label read "lzana" still matches "Izana". (Kept here, not in the shell, so it ships
      * with the logic pack.)
      */
-    fun fold(s: String) = Ocr.norm(s).replace('l', 'i').replace('1', 'i').replace('0', 'o')
+    fun fold(s: String) = Ocr.norm(s.replace('|', 'i').replace('!', 'i')).replace('l', 'i').replace('1', 'i').replace('0', 'o')
 
     /** [Ocr.similarity] of the [fold]ed texts: for short labels, where one swapped letter costs a lot. */
     fun looseSimilarity(a: String, b: String): Double = Ocr.similarity(fold(a), fold(b))

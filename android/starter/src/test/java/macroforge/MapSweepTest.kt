@@ -87,6 +87,8 @@ class MapSweepTest {
         assertTrue(Ocr.similarity("lzana", "Izana") < 0.85)
         assertEquals(1.0, MapSweep.looseSimilarity("lzana", "Izana"), 1e-9)
         assertEquals(1.0, MapSweep.looseSimilarity("N0rth", "North"), 1e-9)
+        // a capital I read as a bar: the bar is not a letter, so a plain norm would drop it
+        assertEquals(1.0, MapSweep.looseSimilarity("|zana", "Izana"), 1e-9)
         assertTrue(MapSweep.looseSimilarity("Izana", "Baruoki") < 0.5)
     }
 }
